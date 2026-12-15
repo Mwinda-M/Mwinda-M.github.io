@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MWINDA | Moses - Programmer & Forex Trader 📈</title>
-  meta name="description" content="Mwinda M website>
+<meta name="description" content="Mwinda M website">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="IMG-20261210-WA3211.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
 :root{--green:#0b3d2e;--lime:#22c55e;--bg:#f4f9f4;--card:#fff;--text:#222;--gold:#facc15}
@@ -17,6 +22,7 @@ header b{font-size:26px;letter-spacing:3px}
 header b span{color:#4ade80}
 nav a{color:white;text-decoration:none;margin-left:10px;font-size:13px;font-weight:600}
 .mode{background:white;color:#0b3d2e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.install-btn{background:#facc15;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;display:none}
 .hero{min-height:88vh;background:linear-gradient(135deg,#0b3d2e,#0f172a,#14532d);color:white;text-align:center;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
 .hero-logo{width:170px;height:170px;border-radius:50%;object-fit:cover;border:5px solid #facc15;box-shadow:0 0 0 6px rgba(250,204,21,0.2),0 20px 40px rgba(0,0,0,0.5);margin-bottom:20px;animation:pop .8s ease}
 .hero h1{font-size:64px;letter-spacing:6px}
@@ -63,7 +69,7 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
 </head>
 <body>
 
-<header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><nav><a href="#about">About</a><a href="#trading">Forex</a><a href="#code">Code</a><a href="#contact">Contact</a></nav><button class="mode" onclick="toggleDark()">🌙 Dark</button></header>
+<header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><nav><a href="#about">About</a><a href="#trading">Forex</a><a href="#code">Code</a><a href="#contact">Contact</a></nav><div><button class="install-btn" id="installBtn" onclick="installApp()">📲 Install App</button><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
 
 <div class="ticker"><span>Always observe</span><span> Analyse </span><span>think</span><span>Then act</span><span>55</span></div>
 
@@ -148,6 +154,25 @@ let ti=0,ci=0; function type(){let t=texts[ti]; document.getElementById('typing'
 function toggleDark(){document.body.classList.toggle('dark'); let b=document.querySelector('.mode'); b.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'}
 window.addEventListener('scroll',()=>{document.querySelectorAll('.counter').forEach(c=>{let t=+c.dataset.target; if(c.textContent==0){let n=0; let iv=setInterval(()=>{n+=2; if(n>=t){n=t;clearInterval(iv)} c.textContent=n},20)}}); document.querySelectorAll('.skill-fill').forEach(f=>f.style.width=f.dataset.width)});
 window.dispatchEvent(new Event('scroll'));
+
+// --- WEB APP / PWA CODE ONLY ---
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'inline-block';
+});
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=>{ deferredPrompt = null; document.getElementById('installBtn').style.display='none'; });
+  } else {
+    alert('To install: Tap the 3 dots in Chrome > Add to Home screen > Install');
+  }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
-                                                                                             </html>
+                                                                                                                       </html>
