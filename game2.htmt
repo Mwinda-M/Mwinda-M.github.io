@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mwinda Run - Real</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f0f0f;color:white;font-family:sans-serif;text-align:center;overflow:hidden}
+.top{padding:10px;display:flex;justify-content:space-between;font-weight:bold;font-size:18px;background:#1a1a1a}
+#game{width:100%;height:75vh;position:relative;overflow:hidden;background:linear-gradient(#87CEEB 0%, #FFE8A0 60%, #8B4513 60%, #555 100%)}
+.cloud{position:absolute;background:white;border-radius:50px;opacity:0.9}
+.building{position:absolute;bottom:40vh;background:#333;border:2px solid #222}
+#road{position:absolute;bottom:0;left:0;width:200%;height:40vh;background:#333;display:flex}
+.lane{flex:1;border-right:4px dashed white;height:100%}
+#player{position:absolute;bottom:80px;left:40px;font-size:65px;transition:bottom 0.15s;z-index:10;filter:drop-shadow(0 5px 5px rgba(0,0,0,0.5))}
+.rock{position:absolute;bottom:75px;font-size:50px;z-index:5}
+.coin{position:absolute;font-size:35px;z-index:5;animation:spin 0.6s infinite}
+@keyframes spin{0%{transform:scaleX(1)}50%{transform:scaleX(0.3)}100%{transform:scaleX(1)}}
+.btn{padding:16px 35px;font-size:19px;background:#FFD700;border:none;border-radius:12px;font-weight:bold;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="top"><span>🏃 MWINDA RUN</span><span id="score">Score: 0</span><span id="coins">🪙 0</span></div>
+<div id="game">
+  <div id="road"><div class="lane"></div><div class="lane"></div></div>
+  <div id="player">🏃‍♂️</div>
+</div>
+<p style="padding:10px">👆 TAP TO JUMP &nbsp;|&nbsp; TAP TWICE = DOUBLE JUMP</p>
+<button class="btn" onclick="location.reload()">↻ Play Again</button>
+<br><a href="index.html" style="color:#FFD700;display:block;margin-top:10px">⬅ Back to Mwinda</a>
+
+<script>
+let player=document.getElementById('player');
+let game=document.getElementById('game');
+let scoreEl=document.getElementById('score');
+let coinsEl=document.getElementById('coins');
+let score=0, coinCount=0, y=80, vy=0, jumping=false, gameOver=false, jumps=0;
+
+// clouds + buildings
+for(let i=0;i<4;i++){let c=document.createElement('div');c.className='cloud';c.style.width='80px';c.style.height='25px';c.style.top=(20+i*30)+'px';c.style.left=(i*25)+'%';game.appendChild(c);}
+for(let i=0;i<5;i++){let b=document.createElement('div');b.className='building';b.style.width='60px';b.style.height=(60+Math.random()*80)+'px';b.style.left=(i*20)+'%';game.appendChild(b);}
+
+function jump(){
+  if(gameOver) return;
+  if(jumps<2){ vy=18; jumps++; jumping=true; player.textContent='🦸'; }
+}
+document.body.addEventListener('touchstart',e=>{e.preventDefault(); jump();});
+document.body.addEventListener('click', jump);
+
+setInterval(()=>{
+  if(gameOver) return;
+  vy-=1.2; y+=vy;
+  if(y<=80){ y=80; vy=0; jumps=0; jumping=false; player.textContent='🏃‍♂️'; }
+  player.style.bottom=y+'px';
+  score++;
+  scoreEl.textContent='Score: '+score;
+},20);
+
+function spawn(){
+  if(gameOver) return;
+  let isCoin=Math.random()>0.45;
+  let el=document.createElement('div');
+  el.className=isCoin?'coin':'rock';
+  el.textContent=isCoin?'🪙':'🪨';
+  el.style.left='100%';
+  el.style.bottom=isCoin?(140+Math.random()*80)+'px':'75px';
+  game.appendChild(el);
+  let pos=100;
+  let move=setInterval(()=>{
+    if(gameOver){clearInterval(move);return;}
+    pos-=1.5; el.style.left=pos+'%';
+    if(pos<15 && pos>7){
+      if(!isCoin && y<130){ gameOver=true; player.textContent='💥'; alert('GAME OVER! Score: '+score+' | Coins: '+coinCount); }
+      if(isCoin && y>90 && y<250){ coinCount++; coinsEl.textContent='🪙 '+coinCount; el.remove(); clearInterval(move); }
+    }
+    if(pos<0){ el.remove(); clearInterval(move); }
+  },20);
+}
+setInterval(spawn, 1100);
+</script>
+</body>
+</html>
