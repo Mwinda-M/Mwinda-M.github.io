@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - MWINDA | Moses</title>
+<meta name="description" content="About Mwinda M">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="apple-touch-icon" href="IMG-20261210-WA3211.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
+:root{--green:#0b3d2e;--lime:#22c55e;--bg:#f4f9f4;--card:#fff;--text:#222;--gold:#facc15}
+body.dark{--bg:#0a0f1e;--card:#1e293b;--text:#f1f5f9;--green:#22c55e}
+body{background:var(--bg);color:var(--text);transition:0.4s;overflow-x:hidden}
+header{background:#0b3d2e;color:white;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+header .brand{display:flex;align-items:center;gap:10px}
+header .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #facc15}
+header b{font-size:26px;letter-spacing:3px}
+header b span{color:#4ade80}
+nav a{color:white;text-decoration:none;margin-left:10px;font-size:13px;font-weight:600}
+.mode{background:white;color:#0b3d2e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn{background:#22c55e;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:6px;box-shadow:0 10px 25px rgba(34,197,94,0.4)}
+.btn-gold{background:#facc15;color:#111}
+.section{max-width:900px;margin:0 auto;padding:60px 20px;text-align:center}
+.section h2{font-size:34px;color:var(--green);margin-bottom:12px}
+.section p{font-size:17px;line-height:1.7;opacity:.85}
+.profile{width:160px;height:160px;border-radius:50%;object-fit:cover;border:6px solid #facc15;box-shadow:0 0 0 6px rgba(250,204,21,.2),0 15px 30px rgba(0,0,0,.2)}
+.about-box{background:var(--card);padding:30px;border-radius:20px;text-align:left;box-shadow:0 10px 25px rgba(0,0,0,.07);margin-top:25px}
+.about-box h3{color:var(--green);margin:15px 0 8px}
+.about-box p{opacity:.85}
+.about-box ul{list-style:none;margin-top:10px}
+.about-box li{padding:8px 0;border-bottom:1px dashed #ddd;font-size:16px}
+.about-box li b{color:#22c55e}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.stat{background:var(--card);padding:22px;border-radius:16px;width:150px;box-shadow:0 5px 20px rgba(0,0,0,.07)}
+.stat b{font-size:32px;color:#22c55e;display:block}
+.skills{text-align:left;max-width:500px;margin:25px auto}
+.skill{margin:15px 0}
+.skill-bar{background:#e5e7eb;height:12px;border-radius:10px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15);border-radius:10px;transition:1s;width:0}
+footer{background:#0b3d2e;color:white;text-align:center;padding:30px;font-size:14px}
+footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;object-fit:cover;margin-bottom:10px}
+@media(max-width:600px){nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="index.html#trading">Forex</a><a href="index.html#code">Code</a><a href="index.html#contact">Contact</a></nav><div><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
+
+<div class="section">
+<img class="profile" src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo">
+<h2>About Me 👋</h2>
+<p>Hi, I'm <b>Moses Mwinda</b> — Programmer from UG.</p>
+<div class="about-box">
+<h3>🌟 Who Am I?</h3>
+<p><b>Mwinda means Gothic Light.</b> Through code, through trading, through discipline. I started with and . Now I built my own website with pure code and still many won't believe it. No shortcuts.</p>
+<h3>💻 My Journey</h3>
+<p>I am programming  time — HTML, CSS, JavaScript, and soon M ai will be unveiled. Every website I build makes me stronger. Every chart I study makes me sharper.</p>
+<h3>📈 My Mission</h3>
+<p>Am a top programmer and a disciplined trader. To help young people in Uganda learn that you  need money start to anything don't think i made it for free — you need a mindset that money makes everything, patience keeps in the same position for ever, and consistency allows you to fail over and over again.</p>
+<ul>
+<li><b>Name:</b> Moses Mwinda</li>
+<li><b>From:</b> Kampala, Uganda 🇺🇬</li>
+<li><b>Focus:</b> website still under development, my development team will notify you once it's completed</li>
+<li><b>Phone:</b> 0762049101</li>
+<li><b>Motto:</b> Code by day. Charts by night. 💡</li>
+<li><b>Logo Meaning:</b> The Gold Snake = Wisdom & Power. The Shield = Protection & Discipline.. M = Mwinda.</li>
+</ul>
+</div>
+<div class="stats">
+<div class="stat"><b><span class="counter" data-target="100">0</span>%</b>Discipline</div>
+<div class="stat"><b><span class="counter" data-target="365">0</span></b>Days Grinding</div>
+<div class="stat"><b><span class="counter" data-target="50">0</span>+</b>Projects & Trades</div>
+<div class="stat"><b><span class="counter" data-target="1">0</span></b>Big Future</div>
+</div>
+<div class="skills">
+<div class="skill"><b>HTML / CSS / JS 💻 85%</b><div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
+<div class="skill"><b>Forex Trading 📈 78%</b><div class="skill-bar"><div class="skill-fill" data-width="78%"></div></div></div>
+<div class="skill"><b>Risk Management 🛡️ 90%</b><div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></div>
+</div>
+<br>
+<a class="btn btn-gold" href="index.html">← Back Home</a>
+</div>
+<footer><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><br>© 2026 MWINDA - Moses | The Future<br>Made with curiosity in Kampala</footer>
+<script>
+function toggleDark(){document.body.classList.toggle('dark'); let b=document.querySelector('.mode'); b.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'}
+window.addEventListener('scroll',()=>{document.querySelectorAll('.counter').forEach(c=>{let t=+c.dataset.target; if(c.textContent==0){let n=0; let iv=setInterval(()=>{n+=2; if(n>=t){n=t;clearInterval(iv)} c.textContent=n},20)}}); document.querySelectorAll('.skill-fill').forEach(f=>f.style.width=f.dataset.width)});
+window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+                             </html>
