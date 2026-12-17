@@ -65,9 +65,16 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
 .float{position:absolute;font-size:30px;animation:float 4s ease-in-out infinite;opacity:.5}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
 @media(max-width:600px){.hero h1{font-size:42px} nav{display:none}}
+/* ADDED ONLY - FULLSCREEN INTRO LOGO ON OPEN */
+#intro-logo{position:fixed;top:0;left:0;width:100vw;height:100vh;background:#0b3d2e;display:flex;align-items:center;justify-content:center;z-index:99999;transition:opacity .8s ease}
+#intro-logo img{width:100%;height:100%;object-fit:cover;display:block}
+#intro-logo.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
+
+<!-- ADDED ONLY - FULLSCREEN INTRO -->
+<div id="intro-logo"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"></div>
 
 <header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><nav><a href="#about">About</a><a href="#trading">Forex</a><a href="#code">Code</a><a href="#contact">Contact</a></nav><div><button class="install-btn" id="installBtn" onclick="installApp()">📲 Install App</button><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
 
@@ -174,6 +181,8 @@ function installApp(){
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
+// ADDED ONLY - HIDE FULLSCREEN INTRO AFTER 2.5s
+setTimeout(function(){document.getElementById('intro-logo').classList.add('hide');setTimeout(function(){document.getElementById('intro-logo').style.display='none';},800);},2500);
 </script>
 </body>
   </html>
