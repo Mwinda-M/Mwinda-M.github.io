@@ -14,15 +14,14 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
 :root{--green:#0b3d2e;--lime:#22c55e;--bg:#f4f9f4;--card:#fff;--text:#222;--gold:#facc15}
 body.dark{--bg:#0a0f1e;--card:#1e293b;--text:#f1f5f9;--green:#22c55e}
-body{background:var(--bg);color:var(--text);transition:0.4s;overflow-x:hidden}
-header{background:#0b3d2e;color:white;padding:10px 12px 10px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
-.header-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;position:relative}
-.header-top .logo-left{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #facc15;flex-shrink:0}
-.center-title{position:absolute;left:50%;transform:translateX(-50%);font-size:26px;letter-spacing:3px;white-space:nowrap}
-.center-title span{color:#4ade80}
-.header-actions{display:flex;gap:6px;flex-shrink:0}
-nav{display:flex;gap:14px;flex-wrap:wrap;width:100%}
-nav a{color:white;text-decoration:none;font-size:13px;font-weight:600}
+body{background:var(--bg);color:var(--text);transition:0.4s;overflow-x:hidden;padding-bottom:60px}
+header{background:#0b3d2e;color:white;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+header .brand{display:flex;align-items:center;gap:10px}
+header .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #facc15}
+header b{font-size:26px;letter-spacing:3px}
+header b span{color:#4ade80}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d2e;display:flex;justify-content:space-around;align-items:center;padding:12px 5px;z-index:1000;border-top:2px solid #facc15}
+nav a{color:white;text-decoration:none;font-size:13px;font-weight:600;text-align:center}
 .mode{background:white;color:#0b3d2e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 .install-btn{background:#facc15;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;display:inline-block}
 .hero{min-height:88vh;background:linear-gradient(135deg,#0b3d2e,#0f172a,#14532d);color:white;text-align:center;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
@@ -41,4 +40,131 @@ nav a{color:white;text-decoration:none;font-size:13px;font-weight:600}
 .section p{font-size:17px;line-height:1.7;opacity:.85}
 .profile{width:160px;height:160px;border-radius:50%;object-fit:cover;border:6px solid #facc15;box-shadow:0 0 0 6px rgba(250,204,21,.2),0 15px 30px rgba(0,0,0,.2)}
 .about-box{background:var(--card);padding:30px;border-radius:20px;text-align:left;box-shadow:0 10px 25px rgba(0,0,0,.07);margin-top:25px}
-.about-box h3{color:var(--green);margin
+.about-box h3{color:var(--green);margin:15px 0 8px}
+.about-box p{opacity:.85}
+.about-box ul{list-style:none;margin-top:10px}
+.about-box li{padding:8px 0;border-bottom:1px dashed #ddd;font-size:16px}
+.about-box li b{color:#22c55e}
+.stats{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.stat{background:var(--card);padding:22px;border-radius:16px;width:150px;box-shadow:0 5px 20px rgba(0,0,0,.07)}
+.stat b{font-size:32px;color:#22c55e;display:block}
+.cards{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:25px}
+.card{background:var(--card);padding:28px;border-radius:18px;width:260px;box-shadow:0 10px 25px rgba(0,0,0,.08);text-align:left;transition:.3s;cursor:pointer}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.card h3{color:var(--green);margin-bottom:8px;font-size:20px}
+.note{background:var(--card);padding:20px;border-radius:15px;margin:12px 0;text-align:left;border-left:6px solid #22c55e;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.note.gold{border-left-color:#facc15}
+.skills{text-align:left;max-width:500px;margin:25px auto}
+.skill{margin:15px 0}
+.skill-bar{background:#e5e7eb;height:12px;border-radius:10px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,#22c55e,#facc15);border-radius:10px;transition:1s;width:0}
+.ticker{background:#111;color:#4ade80;padding:12px;overflow:hidden;white-space:nowrap;font-weight:bold;font-family:monospace}
+.ticker span{margin:0 20px}
+.whatsapp{position:fixed;bottom:80px;right:20px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.3);z-index:999}
+footer{background:#0b3d2e;color:white;text-align:center;padding:30px;font-size:14px}
+footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;object-fit:cover;margin-bottom:10px}
+.float{position:absolute;font-size:30px;animation:float 4s ease-in-out infinite;opacity:.5}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@media(max-width:600px){.hero h1{font-size:42px}}
+#chat-btn{position:fixed;bottom:150px;right:20px;background:#facc15;color:#111;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.3);z-index:1000;border:none}
+#chat-box{position:fixed;bottom:220px;right:20px;width:300px;max-width:90vw;background:white;border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.3);overflow:hidden;display:none;z-index:1000}
+#chat-box .chat-head{background:#0b3d2e;color:white;padding:14px;font-weight:bold;display:flex;align-items:center;gap:10px}
+#chat-box .chat-head img{width:35px;height:35px;border-radius:50%;object-fit:cover;border:2px solid #facc15}
+#chat-box .chat-body{padding:15px;color:#333;font-size:14px;line-height:1.5}
+#chat-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px;outline:none}
+#chat-box .send-btn{width:100%;background:#25D366;color:white;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer}
+#chat-box .close{margin-left:auto;cursor:pointer;font-size:18px}
+</style>
+</head>
+<body>
+
+<header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><div><button class="install-btn" id="installBtn" onclick="installApp()">📲 Install App</button><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
+<nav><a href="about.html">About</a><a href="#trading">Forex</a><a href="#code">Code</a><a href="contact.html">Contact Me</a></nav>
+
+<div class="ticker"><span>Always observe</span><span> Analyse </span><span>think</span><span>Then act</span><span>55</span></div>
+
+<div class="hero">
+<img class="hero-logo" src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo">
+<span class="float" style="top:20%;left:10%">💻</span><span class="float" style="top:30%;right:12%;animation-delay:1s">📈</span><span class="float" style="bottom:20%;left:18%;animation-delay:2s">💹</span><span class="float" style="bottom:25%;right:20%">💰</span>
+<div class="badge">✨ MWINDA,UGANDA 🇺🇬 |M</div>
+<h1>MWINDA<span>.</span></h1>
+<div class="typing" id="typing"></div>
+<p>Code by day. Charts by night.</p>
+<div><a class="btn btn-gold" href="#trading">📈 M Zone</a><a class="btn btn-white" href="about.html">About Me 👇</a></div>
+<div><a class="btn btn-gold" href="game2.html">🎮 Play Mwinda Run 🏃</a></div>
+</div>
+
+<div class="section" id="code" style="background:var(--card);border-radius:20px">
+<h2>💻 What I Build</h2>
+<div class="cards">
+<div class="card" onclick="alert('I built this website! , pure code 💻')"><h3>🌐 Websites</h3><p>Fast, beautiful websites with HTML, CSS & JavaScript. Like this one!</p></div>
+<div class="card" onclick="alert('I coding and building tools, calculators & trading dashboards!')"><h3>🛠️ Web Apps</h3><p>Calculators, dashboards, tools people actually use.</p></div>
+<div class="card" onclick="alert('Next: Python + Trading Bots 🤖')"><h3>🤖 Next Level</h3><p>Learning Python to build trading bots and automation.</p></div>
+</div>
+</div>
+
+<div class="section" id="trading">
+<h2>M Zone</h2>
+<p>My 3 Golden Rules — Follow strategy, only discipline.</p>
+<div class="note gold"><b>1. Risk Management First 🛡️</b><br>Never risk more than 1-2% per trade. Protect your capital, profits will follow.</div>
+<div class="note gold"><b>2. Trend Is Your Friend 📊</b><br>Don't fight the market. Trade with the trend, not against it.</div>
+<div class="note gold"><b>3. Patience = Profit ⏳</b><br>Wait for your setup. No setup = No trade. FOMO kills accounts.</div>
+<div style="margin-top:20px"><a class="btn btn-gold" href="https://wa.me/256762049101?text=Hi%20Moses!%20Teach%20me%20Forex%20📈">Learn Forex With Me</a></div>
+</div>
+
+<div class="section" id="contact" style="background:var(--card);border-radius:20px">
+<h2>📞 Contact Me</h2>
+<p>Want a website? Want to learn Forex? Or just talk business?</p><br>
+<p style="font-size:24px;font-weight:bold">📱 0762049101</p><br>
+<a class="btn" style="background:#25D366" href="https://wa.me/256762049101?text=Hi%20Moses!%20I%20saw%20your%20website%20🔥">💬 Chat on WhatsApp</a>
+<a class="btn" href="tel:+256762049101">📞 Call Me Now</a><br><br>
+<p>Kampala, Uganda 🇺🇬 | Reply fast, always online</p>
+</div>
+
+<a class="whatsapp" href="https://wa.me/256762049101?text=Hi%20Moses!%20I%20saw%20your%20website%20🔥">💬</a>
+
+<button id="chat-btn" onclick="toggleChat()">💬</button>
+<div id="chat-box">
+  <div class="chat-head">
+    <img src="IMG-20261210-WA3211.jpg">
+    <span>MWINDA • Online 🟢</span>
+    <span class="close" onclick="toggleChat()">✖</span>
+  </div>
+  <div class="chat-body">
+    Hi! 👋 I'm Moses.<br>Want a website? Want to learn Forex?<br>Type your message below:
+    <input type="text" id="chat-msg" placeholder="Type your message...">
+    <button class="send-btn" onclick="sendChat()">Send on WhatsApp →</button>
+    <p style="font-size:12px;opacity:.6;margin-top:8px;text-align:center">Replies fast, always online</p>
+  </div>
+</div>
+
+<footer><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><br>© 2026 MWINDA - Moses | The Future<br>Made with curiosity in Kampala google729bdf978d2f2d48.html</footer>
+
+<script>
+const texts=["Programmer 💻","Forex Trader 📈","Mwinda Means Evil Light 💡","In World 🌍"];
+let ti=0,ci=0; function type(){let t=texts[ti]; document.getElementById('typing').textContent=t.slice(0,++ci); if(ci>=t.length){setTimeout(()=>{ci=0;ti=(ti+1)%texts.length},1800)} setTimeout(type, ci===0?500:70)} type();
+function toggleDark(){document.body.classList.toggle('dark'); let b=document.querySelector('.mode'); b.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'}
+window.addEventListener('scroll',()=>{document.querySelectorAll('.counter').forEach(c=>{let t=+c.dataset.target; if(c.textContent==0){let n=0; let iv=setInterval(()=>{n+=2; if(n>=t){n=t;clearInterval(iv)} c.textContent=n},20)}}); document.querySelectorAll('.skill-fill').forEach(f=>f.style.width=f.dataset.width)});
+window.dispatchEvent(new Event('scroll'));
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'inline-block';
+});
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=>{ deferredPrompt = null; document.getElementById('installBtn').style.display='none'; });
+  } else {
+    alert('To install: Tap the 3 dots in Chrome > Add to Home screen > Install');
+  }
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+function toggleChat(){var b=document.getElementById('chat-box');b.style.display=b.style.display==='block'?'none':'block';}
+function sendChat(){var msg=document.getElementById('chat-msg').value;if(!msg){alert('Type a message first bro 😅');return;}window.open('https://wa.me/256762049101?text='+encodeURIComponent('Hi Moses! '+msg),'_blank');}
+</script>
+</body>
+</html>
