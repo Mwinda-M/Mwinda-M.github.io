@@ -21,7 +21,6 @@ nav a{color:white;text-decoration:none;display:flex;flex-direction:column;align-
 nav a .nav-icon{font-size:20px;line-height:1;background:rgba(255,255,255,0.12);padding:6px 18px;border-radius:20px}
 nav a .nav-label{font-size:12px;font-weight:600}
 .mode{background:white;color:#0b3d2e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.install-btn{background:#facc15;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 .section{max-width:900px;margin:0 auto;padding:30px 20px;text-align:center}
 .section h2{font-size:34px;color:var(--green);margin-bottom:12px}
 .section p{font-size:17px;line-height:1.7;opacity:.85}
@@ -31,8 +30,10 @@ nav a .nav-label{font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
-<header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><div><button class="install-btn" onclick="alert('To install: Tap the 3 dots in Chrome > Add to Home screen > Install')">📲 Install App</button><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
+<header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><div><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
 <nav><a href="index.html"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="about.html"><span class="nav-icon">👤</span><span class="nav-label">About</span></a><a href="index.html#trading"><span class="nav-icon">📈</span><span class="nav-label">Forex</span></a><a href="mm5.html"><span class="nav-icon">🔥</span><span class="nav-label">MM5</span></a><a href="contact.html"><span class="nav-icon">📞</span><span class="nav-label">Contact Me</span></a></nav>
+
+<div id="debug" style="background:#ffe0e0;color:#900;padding:12px;border-radius:10px;margin:10px;display:none"></div>
 
 <div class="section" id="vibes" style="background:var(--card);border-radius:20px">
 <h2>🔥 MM5</h2>
@@ -54,23 +55,53 @@ function toggleDark(){document.body.classList.toggle('dark'); let b=document.que
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+function showError(msg){
+  const d = document.getElementById('debug');
+  if(d){ d.style.display='block'; d.textContent = "Error: " + msg; }
+  alert(msg);
+}
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "PASTE YOUR apiKey HERE",
-  authDomain: "PASTE YOUR authDomain HERE",
-  databaseURL: "PASTE YOUR databaseURL HERE",
-  projectId: "PASTE YOUR projectId HERE",
-  storageBucket: "PASTE YOUR storageBucket HERE",
-  messagingSenderId: "PASTE YOUR messagingSenderId HERE",
-  appId: "PASTE YOUR appId HERE",
-  measurementId: "PASTE YOUR measurementId HERE"
+  apiKey: "AIzaSyDxNqzUyz_D8csga6XW_N2t-wR9aj54sGA",
+  authDomain: "mwinda-fa2cd.firebaseapp.com",
+  databaseURL: "https://mwinda-fa2cd-default-rtdb.firebaseio.com",
+  projectId: "mwinda-fa2cd",
+  storageBucket: "mwinda-fa2cd.firebasestorage.app",
+  messagingSenderId: "480236726550",
+  appId: "1:480236726550:web:3d4014186953bad3c34837",
+  measurementId: "G-XEHCFR2839"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
-window.signup = async () => { try{ await createUserWithEmailAndPassword(auth, document.getElementById('vibe-email').value, document.getElementById('vibe-pass').value); alert("Account created! Welcome to MM5 🔥"); }catch(e){ alert(e.message); } };
-window.login = async () => { try{ await signInWithEmailAndPassword(auth, document.getElementById('vibe-email').value, document.getElementById('vibe-pass').value); alert("Logged in! Welcome back 👊"); }catch(e){ alert(e.message); } };
-window.postVibe = async () => { const text = document.getElementById('vibe-text').value; const user = document.getElementById('vibe-user').value || "Anonymous"; if(!text) return alert("Type a vibe first bro 😅"); push(ref(db, 'vibes'), { user: user, text: text, time: Date.now() }); document.getElementById('vibe-text').value = ""; };
-onValue(ref(db, 'vibes'), (snap) => { const feed = document.getElementById('vibe-feed'); if(!feed) return; feed.innerHTML = ""; const data = snap.val(); if(!data) return; Object.values(data).reverse().forEach(v => { feed.innerHTML += `<div style="background:var(--bg);padding:12px;border-radius:12px;margin:8px 0"><b>@${v.user}</b><br>${v.text}</div>`; }); });
+
+window.signup = async () => {
+  try{ await createUserWithEmailAndPassword(auth, document.getElementById('MM5-email').value, document.getElementById('vibe-pass').value); alert("Account created! Welcome to MM5 🔥"); }catch(e){ showError(e.message); }
+};
+window.login = async () => {
+  try{ await signInWithEmailAndPassword(auth, document.getElementById('MM5-email').value, document.getElementById('vibe-pass').value); alert("Logged in! Welcome back 👊"); }catch(e){ showError(e.message); }
+};
+window.postVibe = async () => {
+  try{
+    const text = document.getElementById('MM5-text').value;
+    const user = document.getElementById('MM5-user').value || "Anonymous";
+    if(!text) return alert("Type what's on ur minffirst bro 😅");
+    push(ref(db, 'MM5'), { user: user, text: text, time: Date.now() });
+    document.getElementById('vibe-text').value = "";
+  }catch(e){ showError(e.message); }
+};
+onValue(ref(db, 'MM5'), (snap) => {
+  const feed = document.getElementById('vibe-feed');
+  if(!feed) return;
+  feed.innerHTML = "";
+  const data = snap.val();
+  if(!data) return;
+  Object.values(data).reverse().forEach(v => {
+    feed.innerHTML += `<div style="background:var(--bg);padding:12px;border-radius:12px;margin:8px 0"><b>@${v.user}</b><br>${v.text}</div>`;
+  });
+});
 </script>
 </body>
 </html>
