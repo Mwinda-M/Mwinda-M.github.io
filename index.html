@@ -14,14 +14,17 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
 :root{--green:#0b3d2e;--lime:#22c55e;--bg:#f4f9f4;--card:#fff;--text:#222;--gold:#facc15}
 body.dark{--bg:#0a0f1e;--card:#1e293b;--text:#f1f5f9;--green:#22c55e}
-body{background:var(--bg);color:var(--text);transition:0.4s;overflow-x:hidden;padding-bottom:60px}
+body{background:var(--bg);color:var(--text);transition:0.4s;overflow-x:hidden;padding-bottom:70px}
 header{background:#0b3d2e;color:white;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3)}
 header .brand{display:flex;align-items:center;gap:10px}
 header .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #facc15}
 header b{font-size:26px;letter-spacing:3px}
 header b span{color:#4ade80}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d2e;display:flex;justify-content:space-around;align-items:center;padding:12px 5px;z-index:1000;border-top:2px solid #facc15}
-nav a{color:white;text-decoration:none;font-size:13px;font-weight:600;text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d2e;display:flex;justify-content:space-around;align-items:center;padding:8px 6px 10px;z-index:1000;border-top:2px solid #facc15}
+nav a{color:white;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:80px;padding:6px 10px;border-radius:20px}
+nav a .nav-icon{font-size:20px;line-height:1;background:rgba(255,255,255,0.12);padding:6px 22px;border-radius:20px}
+nav a .nav-label{font-size:12px;font-weight:600}
+nav a:active{transform:scale(0.95)}
 .mode{background:white;color:#0b3d2e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 .install-btn{background:#facc15;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;display:inline-block}
 .hero{min-height:88vh;background:linear-gradient(135deg,#0b3d2e,#0f172a,#14532d);color:white;text-align:center;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
@@ -79,7 +82,7 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
 <body>
 
 <header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><div><button class="install-btn" id="installBtn" onclick="installApp()">📲 Install App</button><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
-<nav><a href="about.html">About</a><a href="#trading">Forex</a><a href="#code">Code</a><a href="contact.html">Contact Me</a></nav>
+<nav><a href="about.html"><span class="nav-icon">👤</span><span class="nav-label">About</span></a><a href="#trading"><span class="nav-icon">📈</span><span class="nav-label">Forex</span></a><a href="contact.html"><span class="nav-icon">📞</span><span class="nav-label">Contact Me</span></a></nav>
 
 <div class="ticker"><span>Always observe more than u speak</span><span>⚓ </span></span><span>55</span></div>
 
