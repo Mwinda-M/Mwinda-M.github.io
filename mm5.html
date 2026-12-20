@@ -15,7 +15,6 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d2e;display:flex;justi
 nav a{color:white;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:70px;padding:6px 8px}
 nav a .nav-icon{font-size:20px;background:rgba(255,255,255,0.12);padding:6px 18px;border-radius:20px}
 nav a .nav-label{font-size:12px;font-weight:600}
-.mode{background:white;color:#0b3d2e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold}
 .section{max-width:900px;margin:0 auto;padding:30px 20px;text-align:center}
 .section h2{font-size:34px;color:#0b3d2e;margin-bottom:12px}
 .btn{background:#22c55e;color:white;padding:14px 28px;border-radius:30px;font-weight:bold;display:inline-block;margin:6px;border:none;cursor:pointer}
@@ -24,38 +23,40 @@ nav a .nav-label{font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
-<header><div><b>MWINDA<span>.</span></b></div><div><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
+<header><div><b>MWINDA<span>.</span></b></div></header>
 <nav><a href="index.html"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></a><a href="about.html"><span class="nav-icon">👤</span><span class="nav-label">About</span></a><a href="index.html#trading"><span class="nav-icon">📈</span><span class="nav-label">Forex</span></a><a href="mm5.html"><span class="nav-icon">🔥</span><span class="nav-label">MM5</span></a><a href="contact.html"><span class="nav-icon">📞</span><span class="nav-label">Contact Me</span></a></nav>
 
 <div id="debug" style="background:#ffe0e0;color:#900;padding:12px;border-radius:10px;margin:10px;display:none"></div>
 
-<div class="section" id="vibes" style="background:#fff;border-radius:20px">
+<div class="section" style="background:#fff;border-radius:20px">
 <h2>🔥 MM5</h2>
 <p>Create account, post a vibe, everyone sees it.</p><br>
+
+<div id="auth-box">
 <input id="vibe-user" class="vibe-input" type="text" placeholder="Username">
 <input id="vibe-email" class="vibe-input" type="email" placeholder="Email">
 <input id="vibe-pass" class="vibe-input" type="password" placeholder="Password">
 <div><button onclick="signup()" class="btn btn-gold">Create Account</button><button onclick="login()" class="btn">Login</button></div>
+</div>
+
+<div id="logged-box" style="display:none;background:#dcfce7;padding:12px;border-radius:12px;margin:10px 0;font-weight:bold"></div>
+
 <br>
 <input id="vibe-text" class="vibe-input" type="text" placeholder="Post a vibe...">
 <button onclick="postVibe()" class="btn" style="background:#25D366;margin-top:10px">Post 🔥</button>
 <div id="vibe-feed" style="margin-top:20px;text-align:left"></div>
 </div>
 
-<!-- FIREBASE COMPAT - WORKS ON FILE + GITHUB -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-function toggleDark(){document.body.classList.toggle('dark')}
 function showError(msg){
   var d = document.getElementById('debug');
   d.style.display='block'; d.textContent = "Error: " + msg;
   alert(msg);
 }
-
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyDxNqzUyz_D8csga6XW_N2t-wR9aj54sGA",
   authDomain: "mwinda-fa2cd.firebaseapp.com",
@@ -70,12 +71,20 @@ firebase.initializeApp(firebaseConfig);
 var auth = firebase.auth();
 var db = firebase.database();
 
+function afterLogin(){
+  var user = document.getElementById('vibe-user').value || "User";
+  document.getElementById('auth-box').style.display='none';
+  var lb = document.getElementById('logged-box');
+  lb.style.display='block';
+  lb.textContent = "Logged in as @" + user + " ✅  — Now post a vibe below!";
+}
+
 function signup(){
   var email = document.getElementById('vibe-email').value;
   var pass = document.getElementById('vibe-pass').value;
   if(!email || !pass) return alert("Fill email + password first");
   auth.createUserWithEmailAndPassword(email, pass)
-  .then(()=>{ alert("Account created! Welcome to MM5 🔥"); })
+  .then(()=>{ afterLogin(); alert("Account created! Welcome to MM5 🔥"); })
   .catch((e)=>{ showError(e.message); });
 }
 function login(){
@@ -83,15 +92,17 @@ function login(){
   var pass = document.getElementById('vibe-pass').value;
   if(!email || !pass) return alert("Fill email + password first");
   auth.signInWithEmailAndPassword(email, pass)
-  .then(()=>{ alert("Logged in! Welcome back 👊"); })
+  .then(()=>{ afterLogin(); alert("Logged in! Welcome back 👊"); })
   .catch((e)=>{ showError(e.message); });
 }
 function postVibe(){
-  var text = document.getElementById('MM5-text').value;
-  var user = document.getElementById('MM5-user').value || "Anonymous";
+  var text = document.getElementById('vibe-text').value;
+  var user = document.getElementById('vibe-user').value || "Anonymous";
   if(!text) return alert("Type a vibe first bro 😅");
-  db.ref('vibes').push({ MM5: user, text: text, time: Date.now() });
-  document.getElementById('MM5-text').value = "";
+  db.ref('vibes').push({ user: user, text: text, time: Date.now() })
+  .then(()=>{ alert("Posted! 🔥"); })
+  .catch((e)=>{ showError("POST FAILED: " + e.message); });
+  document.getElementById('vibe-text').value = "";
 }
 db.ref('vibes').on('value', (snap) => {
   var feed = document.getElementById('vibe-feed');
