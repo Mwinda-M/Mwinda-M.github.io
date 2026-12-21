@@ -24,9 +24,8 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#0b3d2e;display:flex;justi
 nav a{color:white;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:60px;padding:6px 4px;border-radius:20px}
 nav a .nav-icon{font-size:20px;line-height:1;background:rgba(255,255,255,0.12);padding:6px 14px;border-radius:20px}
 nav a .nav-label{font-size:11px;font-weight:600}
-nav a:active{transform:scale(0.95)}
 .mode{background:white;color:#0b3d2e;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.install-btn{background:#facc15;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;display:inline-block}
+.install-btn{background:#facc15;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 .hero{min-height:88vh;background:linear-gradient(135deg,#0b3d2e,#0f172a,#14532d);color:white;text-align:center;padding:70px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
 .hero-logo{width:170px;height:170px;border-radius:50%;object-fit:cover;border:5px solid #facc15;box-shadow:0 0 0 6px rgba(250,204,21,0.2),0 20px 40px rgba(0,0,0,0.5);margin-bottom:20px;animation:pop .8s ease}
 .hero h1{font-size:64px;letter-spacing:6px}
@@ -35,9 +34,7 @@ nav a:active{transform:scale(0.95)}
 .typing{font-size:22px;margin:15px 0;height:30px;color:#a7f3d0;font-weight:600}
 .badge{background:rgba(34,197,94,0.25);border:1px solid #22c55e;padding:8px 16px;border-radius:30px;font-size:13px;margin-bottom:15px}
 .btn{background:#22c55e;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:6px;box-shadow:0 10px 25px rgba(34,197,94,0.4);transition:.3s}
-.btn:hover{transform:translateY(-3px) scale(1.05)}
 .btn-gold{background:#facc15;color:#111}
-.btn-white{background:white;color:#0b3d2e}
 .section{max-width:900px;margin:0 auto;padding:60px 20px;text-align:center}
 .section h2{font-size:34px;color:var(--green);margin-bottom:12px}
 .section p{font-size:17px;line-height:1.7;opacity:.85}
@@ -58,16 +55,19 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
 #chat-box{position:fixed;bottom:220px;right:20px;width:320px;max-width:92vw;background:white;border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.3);overflow:hidden;display:none;z-index:1000}
 #chat-box .chat-head{background:#0b3d2e;color:white;padding:14px;font-weight:bold;display:flex;align-items:center;gap:10px}
 #chat-box .chat-head img{width:35px;height:35px;border-radius:50%;object-fit:cover;border:2px solid #facc15}
-#chat-box .chat-body{padding:12px;color:#333;font-size:14px;line-height:1.5;max-height:300px;overflow-y:auto}
+#chat-box .chat-body{padding:12px;color:#333;font-size:14px;line-height:1.5;max-height:280px;overflow-y:auto}
 #chat-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px;outline:none}
 #chat-box .send-btn{width:100%;background:#25D366;color:white;border:none;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer}
 #chat-box .close{margin-left:auto;cursor:pointer;font-size:18px}
-.chat-msg{word-break:break-word}
+.chat-msg{word-break:break-word;position:relative}
+.del-btn{font-size:11px;background:#ff4444;color:white;border:none;padding:2px 7px;border-radius:10px;cursor:pointer;margin-left:5px}
+.privacy-panel{display:none;background:#f1f5f9;padding:12px;font-size:13px;color:#222;border-top:1px solid #ddd}
+.privacy-panel label{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.privacy-panel button{width:100%;padding:9px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}
 </style>
 </head>
 <body>
 <header><div class="brand"><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><b>MWINDA<span>.</span></b></div><div><button class="install-btn" id="installBtn" onclick="installApp()">📲 Install App</button><button class="mode" onclick="toggleDark()">🌙 Dark</button></div></header>
-
 <nav>
 <a href="about.html"><span class="nav-icon">👤</span><span class="nav-label">About</span></a>
 <a href="#trading"><span class="nav-icon">📈</span><span class="nav-label">Forex</span></a>
@@ -75,7 +75,6 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
 <a href="mm5.html"><span class="nav-icon">🔥</span><span class="nav-label">MM5</span></a>
 <a href="contact.html"><span class="nav-icon">📞</span><span class="nav-label">Contact Me</span></a>
 </nav>
-
 <div class="ticker"><span>Always observe more than u speak</span><span>⚓ </span></span><span>55</span></div>
 <div class="hero">
 <img class="hero-logo" src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo">
@@ -102,18 +101,22 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
 <div class="note gold"><b>3. Patience = Profit ⏳</b><br>Wait for your setup. No setup = No trade. FOMO kills accounts.</div>
 <div style="margin-top:20px"><a class="btn btn-gold" href="https://wa.me/256762049101?text=Hi%20Moses!%20Teach%20me%20Forex%20📈">Learn Forex With Me</a></div>
 </div>
-
 <button id="chat-btn" onclick="toggleChat()">💬</button>
 <div id="chat-box">
-  <div class="chat-head"><img src="IMG-20261210-WA3211.jpg"><span>MWINDA Chat • Online 🟢</span><span class="close" onclick="toggleChat()">✖</span></div>
+  <div class="chat-head"><img src="IMG-20261210-WA3211.jpg"><span id="chat-status">MWINDA Chat • Online 🟢</span><span style="cursor:pointer" onclick="togglePrivacy()">⚙️</span><span class="close" onclick="toggleChat()">✖</span></div>
+  <div class="privacy-panel" id="privacy-panel">
+    <b>🔒 Chat Privacy</b>
+    <label>Show Online Status <input type="checkbox" id="onlineToggle" checked onchange="toggleOnline()"></label>
+    <label>Block MWINDA AI 🤖 <input type="checkbox" id="blockToggle" onchange="toggleBlock()"></label>
+    <button style="background:#ff4444;color:white" onclick="clearChat()">🧹 Clear All Chat</button>
+    <button style="background:#facc15;color:#111" onclick="changeName()">✏️ Change My Name</button>
+  </div>
   <div class="chat-body" id="chat-body"></div>
   <div style="padding:10px;border-top:1px solid #eee">
     <input type="text" id="chat-msg" placeholder="Type your message...">
     <button class="send-btn" onclick="sendChat()">Send 🚀</button>
-    <p style="font-size:12px;opacity:.6;margin-top:8px;text-align:center;color:#333">MWIDA Chat — Messages saved on this device</p>
   </div>
 </div>
-
 <footer><img src="IMG-20261210-WA3211.jpg" alt="Mwinda Logo"><br>© 2026 MWINDA - Moses | The Future<br>Take this as a Rough copy</footer>
 <script>
 const texts=["Programmer 💻","Forex Trader 📈","Mwinda Means Evil Light 💡","In World 🌍"];
@@ -124,24 +127,30 @@ window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); defe
 function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt = null; document.getElementById('installBtn').style.display='none'; }); } else { alert('To install: Tap the 3 dots in Chrome > Add to Home screen > Install'); } }
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
 function toggleChat(){var b=document.getElementById('chat-box');b.style.display=b.style.display==='block'?'none':'block'; if(b.style.display==='block') renderChat();}
-
-// --- MWINDA CHAT (REAL, INSIDE APP) ---
+// --- MWINDA CHAT + PRIVACY ---
 let mwindaName = localStorage.getItem('mwinda_name');
 if(!mwindaName){ mwindaName = prompt("Enter your MWINDA name:") || "Guest"; localStorage.setItem('mwinda_name', mwindaName); }
 let mwindaChats = JSON.parse(localStorage.getItem('mwinda_chats') || '[]');
+let isBlocked = localStorage.getItem('mwinda_blocked')==='1';
+let showOnline = localStorage.getItem('mwinda_online')!=='0';
+document.getElementById('blockToggle').checked = isBlocked;
+document.getElementById('onlineToggle').checked = showOnline;
+function updateStatus(){ document.getElementById('chat-status').textContent = showOnline ? 'MWINDA Chat • Online 🟢' : 'MWINDA Chat • Hidden 🕶️'; }
+updateStatus();
+function togglePrivacy(){ let p=document.getElementById('privacy-panel'); p.style.display = p.style.display==='block'?'none':'block'; }
+function toggleOnline(){ showOnline = document.getElementById('onlineToggle').checked; localStorage.setItem('mwinda_online', showOnline?'1':'0'); updateStatus(); }
+function toggleBlock(){ isBlocked = document.getElementById('blockToggle').checked; localStorage.setItem('mwinda_blocked', isBlocked?'1':'0'); alert(isBlocked ? 'MWINDA AI Blocked 🚫' : 'MWINDA AI Unblocked ✅'); }
+function changeName(){ let n=prompt("New name:", mwindaName); if(n){ mwindaName=n; localStorage.setItem('mwinda_name', n); renderChat(); } }
+function clearChat(){ if(confirm('Delete all chat?')){ mwindaChats=[]; localStorage.setItem('mwinda_chats','[]'); renderChat(); } }
+function deleteMsg(i){ if(confirm('Delete this message?')){ mwindaChats.splice(i,1); localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats)); renderChat(); } }
 function renderChat(){
-  let box = document.getElementById('chat-body');
-  if(!box) return;
+  let box = document.getElementById('chat-body'); if(!box) return;
   box.innerHTML = '';
-  if(mwindaChats.length===0){
-    mwindaChats.push({name:'MWINDA AI 🤖', text:'Welcome to MWINDA Chat! Say wagwan 👊', time:'now'});
-    localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats));
-  }
-  mwindaChats.forEach(c=>{
-    let d=document.createElement('div');
-    d.className='chat-msg';
+  if(mwindaChats.length===0){ mwindaChats.push({name:'MWINDA AI 🤖', text:'Welcome to MWINDA Chat! Say wagwan 👊', time:'now'}); localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats)); }
+  mwindaChats.forEach((c,i)=>{
+    let d=document.createElement('div'); d.className='chat-msg';
     d.style.cssText = c.name===mwindaName ? 'background:#facc15;color:#111;padding:8px 12px;border-radius:15px;margin:6px 0 6px 40px;text-align:right' : 'background:#eee;color:#222;padding:8px 12px;border-radius:15px;margin:6px 40px 6px 0';
-    d.innerHTML = `<b>${c.name}</b><br>${c.text}<br><small style="opacity:.6">${c.time}</small>`;
+    d.innerHTML = `<b>${c.name}</b><br>${c.text}<br><small style="opacity:.6">${c.time}</small> <button class="del-btn" onclick="deleteMsg(${i})">🗑️</button>`;
     box.appendChild(d);
   });
   box.scrollTop = box.scrollHeight;
@@ -149,15 +158,11 @@ function renderChat(){
 function sendChat(){
   var msg=document.getElementById('chat-msg').value;
   if(!msg.trim()){alert('Type a message first bro 😅');return;}
+  if(isBlocked){ alert('You blocked MWINDA AI 🚫 Unblock in ⚙️ to chat'); return; }
   mwindaChats.push({name:mwindaName, text:msg, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
   localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats));
-  document.getElementById('chat-msg').value='';
-  renderChat();
-  setTimeout(()=>{
-    mwindaChats.push({name:'MWINDA AI 🤖', text:'Got it bro! 🔥 Keep building MWINDA.', time:'now'});
-    localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats));
-    renderChat();
-  }, 1000);
+  document.getElementById('chat-msg').value=''; renderChat();
+  setTimeout(()=>{ if(!isBlocked){ mwindaChats.push({name:'MWINDA AI 🤖', text:'Got it bro! 🔥 Keep building MWINDA.', time:'now'}); localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats)); renderChat(); } }, 1000);
 }
 document.getElementById('chat-msg').addEventListener('keypress', e=>{ if(e.key==='Enter') sendChat(); });
 renderChat();
