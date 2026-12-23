@@ -4,12 +4,15 @@
 <meta charset="UTF-8">
   <meta name="msvalidate.01" content="A2131C9D1EDEB8F95A25B34C695DDD96" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MWINDA | Moses - Programmer.</title>
-<meta name="description" content="Mwinda M website">
+<title>MWINDA | Moses Mwinda - Programmer from Uganda</title>
+<meta name="description" content="Moses Mwinda - MWINDA official website. Moses Mwinda is a programmer from, Uganda. Code, MWINDA, M AI and MM5.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b3d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="IMG-20261210-WA3211.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Moses Mwinda","alternateName":"MWINDA","url":"https://mwinda-m.github.io/","jobTitle":"Programmer","address":{"@type":"PostalAddress","addressLocality":"Kampala","addressCountry":"UG"}}
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
 :root{--green:#0b3d2e;--bg:#f4f9f4;--card:#fff;--text:#222;--gold:#facc15}
@@ -75,10 +78,11 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
 <div class="hero">
 <img class="hero-logo" src="IMG-20261210-WA3211.jpg" alt="MWINDA Logo - Moses Mwinda">
 <span class="float" style="top:20%;left:10%">💻</span><span class="float" style="top:30%;right:12%">📈</span><span class="float" style="bottom:20%;left:18%">💹</span><span class="float" style="bottom:25%;right:20%">💰</span>
-<div class="badge">✨ MWINDA,UGANDA 🇺🇬 |M</div>
+<div class="badge">✨ MWINDA,UGANDA 🇺🇬 | Moses Mwinda</div>
 <h1>MWINDA<span>.</span></h1>
 <div class="typing" id="typing"></div>
 <p>Code by day. Charts by night.</p>
+<p style="max-width:600px;margin-top:12px;font-size:15px;line-height:1.6;opacity:.85">Moses Mwinda is a programmer from Kampala, Uganda and the founder of MWINDA. MWINDA is Moses Mwinda's official website for coding, Forex trading, M AI and MM5.</p>
 <div><a class="btn btn-gold" href="game2.html">🎮 Play Mwinda Run 🏃</a></div>
 </div>
 <div class="section" id="code" style="background:var(--card);border-radius:20px">
@@ -102,4 +106,107 @@ footer img{width:60px;height:60px;border-radius:50%;border:2px solid #facc15;obj
   <div class="chat-head"><img src="IMG-20261210-WA3211.jpg" alt="M AI - MWINDA Assistant"><span id="chat-status">M AI • Online 🟢</span><span style="cursor:pointer" onclick="togglePrivacy()">⚙️</span><span class="close" onclick="toggleChat()">✖</span></div>
   <div class="privacy-panel" id="privacy-panel">
     <b>🔒 M AI Privacy</b>
-    <label>Show Online Status <input type="checkbox" id="onlineToggle" checked
+    <label>Show Online Status <input type="checkbox" id="onlineToggle" checked onchange="toggleOnline()"></label>
+    <label>Block M AI 🤖 <input type="checkbox" id="blockToggle" onchange="toggleBlock()"></label>
+    <button style="background:#ff4444;color:white" onclick="clearChat()">🧹 Clear All Chat</button>
+    <button style="background:#facc15;color:#111" onclick="changeName()">✏️ Change My Name</button>
+  </div>
+  <div class="chat-body" id="chat-body"></div>
+  <div style="padding:10px;border-top:1px solid #eee">
+    <input type="text" id="chat-msg" placeholder="Ask M AI anything...">
+    <button class="send-btn" onclick="sendChat()">Send 🚀</button>
+  </div>
+</div>
+<footer><img src="IMG-20261210-WA3211.jpg" alt="MWINDA Logo"><br>© 2026 MWINDA - Moses Mwinda | The Future<br>Take this as a Rough copy</footer>
+<script>
+const texts=["Moses Mwinda 💻","Programmer 💻","Forex Trader 📈","Founder of MWINDA 💡","Kampala, Uganda 🌍"];
+let ti=0,ci=0; function type(){let t=texts[ti]; document.getElementById('typing').textContent=t.slice(0,++ci); if(ci>=t.length){setTimeout(()=>{ci=0;ti=(ti+1)%texts.length},1800)} setTimeout(type, ci===0?500:70)} type();
+function toggleDark(){document.body.classList.toggle('dark'); let b=document.querySelector('.mode'); b.textContent=document.body.classList.contains('dark')?'☀️ Light':'🌙 Dark'}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display='inline-block'; });
+function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBtn').style.display='none'; }); } else { alert('Tap 3 dots > Add to Home screen > Install'); } }
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+function toggleChat(){
+  var b=document.getElementById('chat-box');
+  if(!b){ alert('chat-box not found'); return; }
+  if(b.style.display==='block'){ b.style.display='none'; }
+  else { b.style.display='block'; renderChat(); }
+}
+let mwindaName = localStorage.getItem('mwinda_name');
+if(!mwindaName){ mwindaName = prompt("Enter your MWINDA name:") || "Guest"; localStorage.setItem('mwinda_name', mwindaName); }
+let mwindaChats = JSON.parse(localStorage.getItem('mwinda_chats') || '[]');
+let isBlocked = localStorage.getItem('mwinda_blocked')==='1';
+let showOnline = localStorage.getItem('mwinda_online')!=='0';
+document.getElementById('blockToggle').checked = isBlocked;
+document.getElementById('onlineToggle').checked = showOnline;
+function updateStatus(){ document.getElementById('chat-status').textContent = showOnline ? 'M AI • Online 🟢' : 'M AI • Hidden 🕶️'; }
+updateStatus();
+function togglePrivacy(){ let p=document.getElementById('privacy-panel'); p.style.display = p.style.display==='block'?'none':'block'; }
+function toggleOnline(){ showOnline = document.getElementById('onlineToggle').checked; localStorage.setItem('mwinda_online', showOnline?'1':'0'); updateStatus(); }
+function toggleBlock(){ isBlocked = document.getElementById('blockToggle').checked; localStorage.setItem('mwinda_blocked', isBlocked?'1':'0'); alert(isBlocked ? 'M AI Blocked 🚫' : 'M AI Unblocked ✅'); }
+function changeName(){ let n=prompt("New name:", mwindaName); if(n){ mwindaName=n; localStorage.setItem('mwinda_name', n); renderChat(); } }
+function clearChat(){ if(confirm('Delete all chat?')){ mwindaChats=[]; localStorage.setItem('mwinda_chats','[]'); renderChat(); } }
+function deleteMsg(i){ if(confirm('Delete this message?')){ mwindaChats.splice(i,1); localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats)); renderChat(); } }
+function getMAIReply(msg){
+  let m = msg.toLowerCase();
+  if(m.includes('forex')) return 'Forex = trading currencies 📈 Risk only 1-2% per trade, follow trend, be patient.';
+  if(m.includes('hi')||m.includes('hello')||m.includes('wagwan')) return 'Wagwan! 👊 I am M AI — ask me about Forex, coding, or MWINDA!';
+  if(m.includes('who are you')) return 'I am M AI 🤖 built by Moses Mwinda for MWINDA.';
+  return 'Good question! I am M AI — ask me about forex, coding, or MWINDA!';
+}
+async function getRealAIReply(userMsg){
+  let q = userMsg.trim();
+  try{
+    let r = await fetch('https://api.pollinations.ai/v1/chat/completions', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'openai', messages:[{role:'user', content:'You are M AI, friendly assistant for MWINDA in Uganda. Answer short, fun, simple English, bro slang, emojis. User: '+q}]})
+    });
+    let j = await r.json();
+    if(j.choices && j.choices[0] && j.choices[0].message.content){
+      return j.choices[0].message.content.slice(0,600);
+    }
+  }catch(e){}
+  try{
+    let topic = q.toLowerCase().replace('what is','').replace('who is','').replace('?','').trim();
+    if(topic.length > 2){
+      let w = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(topic));
+      let wj = await w.json();
+      if(wj.extract){ return '📚 ' + wj.extract.slice(0,550); }
+    }
+  }catch(e){}
+  return getMAIReply(userMsg);
+}
+function renderChat(){
+  let box = document.getElementById('chat-body'); if(!box) return;
+  box.innerHTML = '';
+  if(mwindaChats.length===0){ mwindaChats.push({name:'M AI 🤖', text:'Wagwan! I am M AI 👊 Ask me anything — real AI now!', time:'now'}); localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats)); }
+  mwindaChats.forEach((c,i)=>{
+    let d=document.createElement('div'); d.className='chat-msg';
+    d.style.cssText = c.name===mwindaName ? 'background:#facc15;color:#111;padding:8px 12px;border-radius:15px;margin:6px 0 6px 40px;text-align:right' : 'background:#eee;color:#222;padding:8px 12px;border-radius:15px;margin:6px 40px 6px 0';
+    d.innerHTML = `<b>${c.name}</b><br>${c.text}<br><small style="opacity:.6">${c.time}</small> <button class="del-btn" onclick="deleteMsg(${i})">🗑️</button>`;
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+async function sendChat(){
+  var msg=document.getElementById('chat-msg').value;
+  if(!msg.trim()){alert('Type a message first bro 😅');return;}
+  if(isBlocked){ alert('You blocked M AI 🚫 Unblock in ⚙️'); return; }
+  let userMsg = msg;
+  mwindaChats.push({name:mwindaName, text:userMsg, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
+  localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats));
+  document.getElementById('chat-msg').value=''; renderChat();
+  mwindaChats.push({name:'M AI 🤖', text:'Typing... ✍️', time:'now'});
+  renderChat();
+  let reply = await getRealAIReply(userMsg);
+  mwindaChats.pop();
+  mwindaChats.push({name:'M AI 🤖', text:reply, time:'now'});
+  localStorage.setItem('mwinda_chats', JSON.stringify(mwindaChats));
+  renderChat();
+}
+document.getElementById('chat-msg').addEventListener('keypress', e=>{ if(e.key==='Enter') sendChat(); });
+renderChat();
+</script>
+</body>
+</html>
